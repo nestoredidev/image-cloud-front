@@ -20,6 +20,12 @@ export const imagesSchema = z.object({
   has_previous: z.boolean(),
 })
 
+export const deleteImageSchema = z.object({
+  status: z.number(),
+  data: z.array(z.string()),
+  message: z.string(),
+})
+
 // Typescript types (opcionales)
 export type ImageItem = z.infer<typeof imageSchema>
 export type ImagesList = z.infer<typeof imagesSchema>

@@ -51,6 +51,16 @@ const handlePageChange = async (page: number) => {
   await loadImages()
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
+const handleDeleteImage = async (id: number) => {
+  try {
+    await imageStore.deleteImage(id)
+    toast.success('Imagen eliminada exitosamente')
+    await loadImages()
+  } catch (error) {
+    toast.error('Error al eliminar la imagen')
+    console.error(error)
+  }
+}
 </script>
 
 <template>
@@ -123,7 +133,11 @@ const handlePageChange = async (page: number) => {
       </div>
 
       <!-- Images Grid -->
-      <ImageGrid :images="imageStore.images.data" :loading="imageStore.loading">
+      <ImageGrid
+        :images="imageStore.images.data"
+        :loading="imageStore.loading"
+        :delete-image="handleDeleteImage"
+      >
         <template #empty-action>
           <button
             type="button"

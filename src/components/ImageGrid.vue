@@ -5,6 +5,7 @@ import ImageCard from './ImageCard.vue'
 interface Props {
   images: ImageItem[]
   loading?: boolean
+  deleteImage?: (id: number) => Promise<void>
 }
 
 defineProps<Props>()
@@ -19,7 +20,7 @@ defineProps<Props>()
     v-else-if="images.length > 0"
     class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
   >
-    <ImageCard v-for="image in images" :key="image.id" :image="image" />
+    <ImageCard v-for="image in images" :key="image.id" :image="image" :delete-image="deleteImage" />
   </div>
 
   <div v-else class="text-center py-12">

@@ -3,6 +3,7 @@ import type { ImageItem } from '@/shared/types/Images'
 
 interface Props {
   image: ImageItem
+  deleteImage?: (id: number) => Promise<void>
 }
 
 defineProps<Props>()
@@ -19,6 +20,12 @@ defineProps<Props>()
       <h3 class="text-sm font-medium text-gray-900 truncate">{{ image.name }}</h3>
       <p class="text-xs text-gray-500 mt-1">ID: {{ image.imagenId }}</p>
     </div>
+    <button
+      class="w-full bg-red-600 hover:bg-red-700 text-white text-sm font-medium py-2 transition-colors"
+      @click="deleteImage?.(image.id)"
+    >
+      Eliminar
+    </button>
   </div>
 </template>
 

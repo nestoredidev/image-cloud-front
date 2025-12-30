@@ -104,6 +104,82 @@ export const useImageStore = defineStore('images', () => {
     }
   }
 
+  const deleteImageCloudflare = async (id: number) => {
+    try {
+      const urlCloudflare = `${import.meta.env.VITE_API_URL}/cloudflare/images/delete/${id}`
+      const token = await cookieStore.get('token')
+
+      const response = await fetch(urlCloudflare, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${token?.value}`,
+        },
+      })
+
+      if (!response.ok) {
+        throw new Error(`Error al eliminar la imagen: ${response.status}`)
+      }
+      const data = await response.json()
+      console.log(data)
+      return data
+    } catch (err) {
+      throw new Error((err as Error).message)
+    }
+  }
+  const deleteImageCloudinary = async (id: number) => {
+    try {
+      const urlCloudflare = `${import.meta.env.VITE_API_URL}/image/delete/${id}`
+      const token = await cookieStore.get('token')
+
+      const response = await fetch(urlCloudflare, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${token?.value}`,
+        },
+      })
+
+      if (!response.ok) {
+        throw new Error(`Error al eliminar la imagen: ${response.status}`)
+      }
+      const data = await response.json()
+      console.log(data)
+      return data
+    } catch (err) {
+      throw new Error((err as Error).message)
+    }
+  }
+  const deleteImage = async (id: number) => {
+    try {
+      // Buscar la imagen en el store
+      const image = images.value.data.find(img => img.id === id)
+
+      if (!image) {
+        throw new Error('Imagen no encontrada')
+      }
+
+      // Determinar el servicio por la longitud del imagenId
+      const imagenIdLength = image.imagenId.toString().length
+      let service: 'cloudflare' | 'cloudinary'
+
+      if (imagenIdLength > 20) {
+        service = 'cloudflare'
+      } else if (imagenIdLength === 20) {
+        service = 'cloudinary'
+      } else {
+        throw new Error('ID de imagen inválido')
+      }
+
+      // Llamar al método correspondiente usando el imagenId
+      if (service === 'cloudflare') {
+        return await deleteImageCloudflare(image.id)
+      } else {
+        return await deleteImageCloudinary(image.id)
+      }
+    } catch (err) {
+      throw new Error((err as Error).message)
+    }
+  }
+
   return {
     images,
     loading,
@@ -111,5 +187,8 @@ export const useImageStore = defineStore('images', () => {
     uploadImageCloudflare,
     fetchImages,
     uploadImageCloudinary,
+    deleteImageCloudflare,
+    deleteImageCloudinary,
+    deleteImage,
   }
 })
